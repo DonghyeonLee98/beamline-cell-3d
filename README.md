@@ -8,6 +8,13 @@ From 11/12 the front page shows **v8.2b r8** (order set r8, problems marked; sam
 부산대 이동현. APS 2-ID-D (2026년 12월) 빔라인 시료 셀 **v6.2 (2026-11-07 초안: 2025 셀 방식 — 곧은 바늘 + 회전 클램프 블록 + 뒷면 PCB 포고, 선·납땜 없음)**의 3D 보기 (현재 **v6.2c**). 이전 판: [v6.0 rev B](https://donghyeonlee98.github.io/beamline-cell-3d/v60.html), [v4.8](https://donghyeonlee98.github.io/beamline-cell-3d/v48.html).
 Donghyeon Lee, Pusan National University. 3D viewer of the beamline sample cell **v6.2 (draft 2026-11-07: 2025-cell style — straight needles + turnable clamp blocks + rear-PCB spring pins, no wires or solder)** for APS 2-ID-D (December 2026). Earlier viewers: [v6.0 rev B](https://donghyeonlee98.github.io/beamline-cell-3d/v60.html), [v4.8](https://donghyeonlee98.github.io/beamline-cell-3d/v48.html).
 
+## v8.2 A안 rev 3b, 3D 프린트 ver (2026-11-26, 아직 출력 전) — [v82A3b.html](https://donghyeonlee98.github.io/beamline-cell-3d/v82A3b.html)
+
+- 기존 CNC판 v8.2b r8(첫 화면)은 그대로 두고, 계단 뚜껑 A안을 PETG-CF로 출력하는 판(rev 3b)을 따로 올렸다. 첫 화면과 `v82r8.html` 오른쪽 위의 '3D 프린트 ver' 단추로 오간다.
+- 한 줄: 윗영역 높이 4.0 mm (필름 2.8), 거울이 처음 닿는 거리 22.0 mm, 검출기 70°까지 열림. 검토용 초안이며 출력·발주 전이다.
+- 부품 묶음 켜기/끄기, 분해, 단면, 시점 버튼이 있다. 모델: `models/v82A3b.glb` + `models/v82A3b_meta.json` (149 부품: 몸체, 뚜껑, 필름, 가스켓, 볼트·너트, PCB rev H, 팔 판 2장, 시료, 가스 피팅, Grace 판 + M4 볼트).
+- 가정·단순화: 포트 개스킷 바깥 Ø8, 나일론 M2 품번, 피팅 치수 그림, Grace 판 방향·두께 7. 검출기·거울 더미는 이 모델에 없다.
+
 ## 보고용 간단 보기 (2026-11-13) — [clean.html](https://donghyeonlee98.github.io/beamline-cell-3d/clean.html)
 
 문제점 표시와 작업 메모를 뺀 보기입니다. 같은 모델 파일(`models/`)을 쓰며 경사 필름 뚜껑과 검출기 머리가 처음부터 켜져 있습니다. 뚜껑 · 전기 경로 · 기체 흐름 · 구성 · 보기 · 분해 · 단면 버튼은 그대로입니다. 문제점 번호가 있는 보기는 위의 첫 화면(index.html)입니다.

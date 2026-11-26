@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>빔라인 셀 v8.2 A안 rev 3b (3D 프린트 ver)</title>
+<meta name="description" content="APS 2-ID-D beamline sample cell v8.2, variant A (stepped lid), 3D-print version rev 3b (2026-11-26, PETG-CF, not printed yet). Part toggles, explode, section.">
+<style>
+:root { --bg1: #eef0f2; --bg2: #c9ced4; --ink: #15181c; --ink2: #4a525c; --panel: rgba(255,255,255,0.88); --line: rgba(20,24,28,0.12);
+  --chip: rgba(20,24,28,0.06); --chip-on: #15181c; --chip-on-ink: #fff; --accent: #c2410c; }
+@media (prefers-color-scheme: dark) { :root { --bg1: #2a2e34; --bg2: #0e1013; --ink: #eef1f4; --ink2: #a3acb7; --panel: rgba(22,25,29,0.88);
+  --line: rgba(255,255,255,0.12); --chip: rgba(255,255,255,0.08); --chip-on: #eef1f4; --chip-on-ink: #111; --accent: #fb923c; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: radial-gradient(120% 90% at 50% 30%, var(--bg1), var(--bg2)); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+header { position: fixed; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; }
+header .t, .top-r { pointer-events: auto; }
+h1 { margin: 0; font-size: 18px; }
+.sub { color: var(--ink2); font-size: 12.5px; margin-top: 4px; max-width: 760px; background: var(--panel); border-radius: 8px; padding: 4px 8px; }
+.sub a { color: inherit; }
+button, a.btn { font: inherit; color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+button[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: transparent; }
+#panel { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(900px, calc(100% - 24px)); background: var(--panel);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.row { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.row::-webkit-scrollbar { display: none; }
+.row + .row { margin-top: 6px; }
+.lab { color: var(--ink2); font-size: 12px; min-width: 34px; flex: none; }
+.sl { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 150px; }
+.sl input { flex: 1; accent-color: var(--accent); }
+.sl output { font-variant-numeric: tabular-nums; color: var(--ink2); font-size: 12px; width: 52px; text-align: right; }
+#info { position: fixed; right: 16px; top: 74px; width: min(340px, calc(100% - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+#info .k { font-weight: 650; } #info .n { color: var(--ink2); font-size: 12px; margin-top: 3px; }
+#nums { position: fixed; left: 16px; top: 112px; width: min(350px, calc(100% - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 12px; display: none; }
+#nums.open { display: block; }
+#nums table { border-collapse: collapse; width: 100%; } #nums td { padding: 1px 4px; border-bottom: 1px solid var(--line); } #nums td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#status { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); color: var(--ink2); background: var(--panel); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); }
+.hint { color: var(--ink2); font-size: 11.5px; margin-top: 6px; }
+@media (max-width: 600px) { header .t { min-width: 0; flex: 1; } #panel .row:has(.sl) { flex-wrap: wrap; } .sl { min-width: 0; flex: 1 1 100%; } .sl output { width: 44px; white-space: nowrap; } h1 { font-size: 15px; } .top-r { flex: none; }
+  .sub { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; } #nums.open { top: auto; bottom: 190px; }
+  #info { top: auto; bottom: 190px; left: 16px; right: 16px; width: auto; } .hint { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header>
+  <div class="t">
+    <h1>빔라인 셀 v8.2 A안 rev 3b (3D 프린트 ver)</h1>
+    <div class="sub">계단 뚜껑 A안, PETG-CF 출력. 윗영역 높이 4.0 mm (필름 2.8), 거울 처음 닿는 거리 22.0 mm, 검출기 70°까지 열림. 2026-11-26 rev 3b, 아직 출력 전(검토용 초안). 기존 CNC판은 <a href="index.html">v8.2b r8</a>. 몸체·뚜껑 외 부품은 r8 조립과 같은 것을 쓰고, 아래 팔 판 2장(2T·4T 판)만 있다.</div>
+  </div>
+  <div class="top-r"><a class="btn" href="index.html">CNC판 r8</a> <button id="numsBtn">수치</button></div>
+</header>
+<div id="nums"></div>
+<div id="status">…</div>
+<div id="info" hidden></div>
+<div id="panel">
+  <div class="row" id="toggles"><span class="lab">표시</span></div>
+  <div class="row" id="views"><span class="lab">보기</span></div>
+  <div class="row">
+    <div class="sl"><span class="lab">분해</span><input id="explode" type="range" min="0" max="100" value="0"><output id="o-ex">0 %</output></div>
+    <div class="sl"><span class="lab">단면 X</span><input id="cut" type="range" min="-140" max="55" value="55" step="0.5"><output id="o-cut">–</output></div>
+  </div>
+  <div class="hint">끌어서 회전 · 휠/두 손가락 확대 · 부품을 누르면 이름. 어두운 회색 = 출력 부품(몸체·뚜껑), 투명 = 필름, 주황 = 황동 팔 판·스탠드오프·너트. 위 칸에서 부품 묶음을 켜고 끈다. 단면 X는 슬라이더를 왼쪽으로 밀수록 +X 쪽이 잘려 나간다.</div>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// materials by CAD kind (colour, metalness, roughness, opacity)
+const M = {
+  al_black: [0x2b2c30, 0.2, 0.6], lid: [0x3a3b40, 0.2, 0.6], pom: [0xeeeeea, 0, 0.55], fr4: [0x1f5c2e, 0, 0.5], sample: [0x23262e, 0.3, 0.25],
+  pad: [0xd6d8dc, 0.9, 0.25], pin: [0xd4af37, 1, 0.3], screw: [0x9a9ca0, 0.9, 0.35], solder: [0xb8babd, 0.8, 0.4], silicone: [0xdcdcd0, 0, 0.8],
+  kapton: [0xd98a1e, 0, 0.4, 0.85], brass: [0xc8641e, 0.85, 0.35], becu: [0x8a5a2b, 0.9, 0.3], peek: [0xcdb48a, 0, 0.6], ceramic: [0xf4f3ee, 0, 0.35],
+  pet: [0xcfe6f5, 0, 0.1, 0.3], gasket: [0x9c3b30, 0, 0.8], tube: [0x55575c, 0.4, 0.5], wire: [0x3b6aa8, 0, 0.6], misc: [0x888888, 0, 0.6],
+  al: [0xbfc1c4, 0.7, 0.4], post_red: [0xb51a14, 0, 0.45], post_black: [0x1e1e20, 0, 0.45], adapter: [0xa9adb3, 0.7, 0.4], plug: [0x8c8e92, 0.6, 0.4],
+};
+const standoff = /^스탠드오프/;
+// one group per part, first match wins
+const GROUPS = [
+  { key: 'body', ko: '몸체 (출력)', on: true, test: (u) => /^셀 몸체/.test(u.name) },
+  { key: 'lid', ko: '뚜껑 (출력)', on: true, test: (u) => /^뚜껑/.test(u.name) },
+  { key: 'film', ko: '필름', on: true, test: (u) => /^PET/.test(u.name) },
+  { key: 'gasket', ko: '가스켓', on: true, test: (u) => u.kind === 'gasket' && u.layer === 3 },
+  { key: 'bolt', ko: '뚜껑 볼트 · 너트 · 핀', on: true, test: (u) => u.layer === 3 },
+  { key: 'grace', ko: 'Grace 판 + M4 볼트', on: true, test: (u) => u.layer === 17 },
+  { key: 'arms', ko: '팔 판 · 바늘 · 스탠드오프', on: true, test: (u) => u.layer === 5 },
+  { key: 'pcb', ko: 'PCB rev H · 포스트 · 너트', on: true, test: (u) => u.layer === 15 },
+  { key: 'sample', ko: '시료 · 인서트 · 뒷핀', on: true, test: (u) => u.layer === 2 },
+  { key: 'gas', ko: '가스 피팅 · M5 인서트', on: true, test: (u) => u.layer === 10 },
+  { key: 'adapt', ko: '어댑터 · 바나나 플러그 (가정)', on: true, test: (u) => u.layer === 16 },
+  { key: 'tape', ko: '뒷면 테이프', on: true, test: (u) => /^뒷면 테이프/.test(u.name) },
+];
+const on = Object.fromEntries(GROUPS.map((g) => [g.key, g.on]));
+const QS = new URLSearchParams(location.search);
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture; scene.environmentIntensity = 0.8;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 4000);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.minDistance = 10; controls.maxDistance = 900;
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-150, 220, 260); scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 0.5); rim.position.set(200, 100, -220); scene.add(rim);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);    // CAD (X, Y, Z) -> three (x, z, -y): Z up, front (-Y) toward +z
+const cutPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e4);
+const parts = [];
+const statusEl = document.getElementById('status');
+
+function mat(kind, name) {
+  const s = (standoff.test(name) ? [0xb08a4a, 0.85, 0.35] : (M[kind] || M.misc));
+  const p = { color: s[0], metalness: s[1], roughness: s[2], clippingPlanes: [cutPlane] };
+  if (s[3] !== undefined) Object.assign(p, { transparent: true, opacity: s[3], depthWrite: false, side: THREE.DoubleSide });
+  return new THREE.MeshPhysicalMaterial(p);
+}
+const shortName = (n) => n.split(' (')[0];
+async function loadSet(file, metaFile) {
+  const meta = await fetch(metaFile).then((r) => r.json());
+  const byId = Object.fromEntries(meta.map((r) => [r.id, r]));
+  const gltf = await new GLTFLoader().loadAsync(file, (e) => { if (e.total) statusEl.textContent = '불러오는 중 ' + Math.round(100 * e.loaded / e.total) + ' %'; });
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse((n) => {
+    if (!n.isMesh) return;
+    let id = n.name; let p = n; while (!byId[id] && p.parent) { p = p.parent; id = p.name; }
+    const r = byId[id] || { name: id, kind: 'misc', layer: 0 };
+    let geo = n.geometry; geo.deleteAttribute('color'); geo.deleteAttribute('normal'); geo = toCreasedNormals(geo, THREE.MathUtils.degToRad(32));
+    const m = new THREE.Mesh(geo, mat(r.kind, r.name)); m.applyMatrix4(n.matrixWorld);
+    const u = { name: r.name, kind: r.kind, layer: r.layer, base: m.position.clone(), ex: explodeOf(r.name) };
+    u.group = (GROUPS.find((g) => g.test(u)) || {}).key;
+    m.userData = u; root.add(m); parts.push(m);
+  });
+}
+// exploded view: offsets in CAD mm at 100 % (X, Y, Z); front of the cell = -Y (lid side), rear = +Y (Grace plate side)
+const EXPL = [
+  [/^M3 x (16|25|30) 소켓/, [0, -62, 0]], [/^맞춤핀/, [0, -62, 0]], [/^M3 육각 너트 \(미스미/, [0, 22, 0]],
+  [/^뚜껑|^실리콘 가스켓|^계단 가스켓|^PET/, [0, -46, 0]],
+  [/^들기/, [0, -34, 0]], [/^M2 x 6/, [0, -30, 0]], [/^누름 띠/, [0, -25, 0]], [/^M3 x 8|^스프링 와셔/, [0, -21, 0]], [/^팔 판/, [0, -15, 0]],
+  [/^W 바늘/, [0, -11, 0]], [/^스탠드오프|^M3 너트/, [0, -6, 0]],
+  [/^탠덤 웨이퍼|^Ag 앞 패드|^캡톤 0.06 (웨이퍼|인서트)/, [0, -5, 0]], [/^뒷면 테이프/, [0, 30, 0]], [/^인서트 POM/, [0, -3, 0]], [/^뒷핀/, [0, 6, 0]],
+  [/^웨이퍼 누름/, [0, -9, 0]], [/^PCB v8|^JST|^센서 6심|^SHT45|^M2 x 10|^W 패드|^캡톤 0.06 PCB|^NTC/, [0, 26, 0]],
+  [/^M4 육각 너트/, [0, 34, 0]], [/^M2 육각 너트/, [0, 10, 0]],
+  [/^원터치|^PU 튜브|^피팅 개스킷|^M5 열압입/, [0, 0, 12]], [/^PCB GND 링|^M3 x 6 소켓머리 볼트 \(미스미 SCB3-6|^M3 육각 너트 \(미스미 SLBNR3\) 접지/, [-10, 0, 0]],
+  [/^바인딩 포스트|^포스트 /, [-12, 0, 0]], [/^BNC|^바나나/, [-36, 0, 0]], [/^스톱 나일론/, [0, -6, 0]],
+  [/^Grace 판/, [0, 52, 0]], [/^M4 x 10/, [0, 78, 0]],
+];
+function explodeOf(name) { for (const [re, o] of EXPL) if (re.test(name)) return o; return [0, 0, 0]; }
+const exEl = document.getElementById('explode');
+function applyExplode() {
+  const t = exEl.value / 100, e = t * t * (3 - 2 * t);
+  document.getElementById('o-ex').textContent = exEl.value + ' %';
+  for (const m of parts) { const o = m.userData.ex, b = m.userData.base; m.position.set(b.x + o[0] * e, b.y + o[1] * e, b.z + o[2] * e); }
+}
+exEl.oninput = applyExplode;
+function applyGroups() { for (const m of parts) m.visible = !m.userData.group || on[m.userData.group]; }
+const cutEl = document.getElementById('cut');
+function applyCut() { const v = +cutEl.value; cutPlane.constant = v >= 55 ? 1e4 : v; document.getElementById('o-cut').textContent = v >= 55 ? '끔' : v.toFixed(1); }
+cutEl.oninput = applyCut;
+
+const VIEWS = [
+  { key: 'iso', ko: '비스듬히 (앞)', pos: [-120, 95, 150], tgt: [0, 0, 0] },
+  { key: 'step', ko: '계단 뚜껑 (+X 옆)', pos: [190, -60, 110], tgt: [0, 0, 0] },
+  { key: 'front', ko: '앞 (빔 쪽)', pos: [0, 0, 260], tgt: [0, 0, 0] },
+  { key: 'arm', ko: '팔 판 가까이 (뚜껑 끔)', pos: [-55, -70, 80], tgt: [-13, -22, 2], lid: false },
+  { key: 'rear', ko: '뒤 (Grace 판 쪽)', pos: [0, 0, -260], tgt: [0, 0, 0] },
+  { key: 'ports', ko: '가스 포트 (−X, 바닥)', pos: [-230, -40, -60], tgt: [-20, 0, -30] },
+];
+function setGroup(k, v) { on[k] = v; document.querySelectorAll('#toggles button').forEach((b) => { if (b.dataset.key === k) b.setAttribute('aria-pressed', String(v)); }); applyGroups(); }
+function fly(v) {   // narrow (phone) screens: back the camera off so the cell fits the width
+  const k = 1.7 * Math.max(1, 1.5 / camera.aspect), p = v.pos.map((x, i) => v.tgt[i] + (x - v.tgt[i]) * k);
+  camera.position.set(...p); controls.target.set(...v.tgt); controls.update();
+  if (v.lid === false) { setGroup('lid', false); setGroup('film', false); setGroup('gasket', false); setGroup('bolt', false); }
+}
+
+function buildUI() {
+  const tg = document.getElementById('toggles');
+  for (const g of GROUPS) { const b = document.createElement('button'); b.textContent = g.ko; b.dataset.key = g.key; b.setAttribute('aria-pressed', String(on[g.key]));
+    b.onclick = () => setGroup(g.key, !on[g.key]); tg.append(b); }
+  const vw = document.getElementById('views');
+  for (const v of VIEWS) { const b = document.createElement('button'); b.textContent = v.ko; b.onclick = () => fly(v); vw.append(b); }
+  const rows = [
+    ['윗영역 높이 (필름 높이)', '4.0 (2.8) mm'],
+    ['높은 쪽 후드 윗면', '12.1 mm'],
+    ['거울이 처음 닿는 거리', '22.0 mm'],
+    ['검출기가 열려 있는 각도 (막힘 0/9)', '20°…70°'],
+    ['바늘–뚜껑 / 바늘–필름', '0.84 / 0.92 mm'],
+    ['뚜껑 닫을 때 들기 한계', '2° (0.49바퀴) 이하'],
+    ['몸체 / 뚜껑 부피', '97.0 / 20.5 cm³'],
+    ['뒷면 밖으로 나온 것 (Grace 판 안쪽)', '없음'],
+    ['뚜껑 볼트', 'SCB3-16 ×3 · SCB3-25 ×2 · SCB3-30 ×4'],
+    ['Grace 판 볼트', 'SCB4-10 ×4 (판 쪽에서)'],
+    ['겹침 (CAD)', '의도한 것뿐 (인서트 열압입, 볼트–0.2 막)'],
+  ];
+  document.getElementById('nums').innerHTML = '<table>' + rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</table>' +
+    '<div class="hint">CAD 검사값 (rev 3b 보고서, 2026-11-26). 가정: 포트 개스킷 M-5G2 바깥 Ø8, 나일론 M2 품번, 피팅 치수 그림, Grace 판 방향·두께 7. 이 모델에는 검출기·거울 더미가 없다.</div>';
+}
+document.getElementById('numsBtn').onclick = () => document.getElementById('nums').classList.toggle('open');
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), infoEl = document.getElementById('info');
+let down = null;
+canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  ptr.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(parts.filter((m) => m.visible), false)[0];
+  if (!hit) { infoEl.hidden = true; return; }
+  const u = hit.object.userData; infoEl.hidden = false; infoEl.innerHTML = `<div class="k">${shortName(u.name)}</div><div class="n">${u.name}</div>`;
+});
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+
+buildUI(); resize(); fly(VIEWS.find((v) => v.key === QS.get('view')) || VIEWS[0]); applyCut();
+statusEl.textContent = '불러오는 중 …';
+await loadSet('models/v82A3b.glb?v=1', 'models/v82A3b_meta.json?v=1');
+applyGroups(); applyExplode(); statusEl.hidden = true;
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>
