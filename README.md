@@ -8,7 +8,15 @@ From 11/12 the front page shows **v8.2b r8** (order set r8, problems marked; sam
 부산대 이동현. APS 2-ID-D (2026년 12월) 빔라인 시료 셀 **v6.2 (2026-11-07 초안: 2025 셀 방식 — 곧은 바늘 + 회전 클램프 블록 + 뒷면 PCB 포고, 선·납땜 없음)**의 3D 보기 (현재 **v6.2c**). 이전 판: [v6.0 rev B](https://donghyeonlee98.github.io/beamline-cell-3d/v60.html), [v4.8](https://donghyeonlee98.github.io/beamline-cell-3d/v48.html).
 Donghyeon Lee, Pusan National University. 3D viewer of the beamline sample cell **v6.2 (draft 2026-11-07: 2025-cell style — straight needles + turnable clamp blocks + rear-PCB spring pins, no wires or solder)** for APS 2-ID-D (December 2026). Earlier viewers: [v6.0 rev B](https://donghyeonlee98.github.io/beamline-cell-3d/v60.html), [v4.8](https://donghyeonlee98.github.io/beamline-cell-3d/v48.html).
 
-## v8.2 A안 rev 3b, 3D 프린트 ver (2026-11-26, 아직 출력 전) — [v82A3b.html](https://donghyeonlee98.github.io/beamline-cell-3d/v82A3b.html)
+## v8.2 A안 rev 3c, 3D 프린트 ver (2026-11-27, 아직 출력 전) — [v82A3c.html](https://donghyeonlee98.github.io/beamline-cell-3d/v82A3c.html)
+
+- rev 3b 대비: 검출기 쪽(+X) 창을 32 → 40 mm로 넓히고 필름을 76.7 × 34.1 mm로 키웠다(독립 검사 반영으로 필름 끝은 X 42.7). 검출기 코 광선이 77°·80°·83°에서 막히는 수가 1·3·6개에서 0·1·3개(9개 중)로 줄었다. 코 끝 거리, 거울 22.0 mm, 바늘 간격은 rev 3b와 같다.
+- 검사 반영: 몸체 −X 벽 볼트 둘레 섬, 모서리 볼트 가스켓 안쪽 모서리 R2, 테이프 홈 끝, 뒷면 테이프 자리 0.4. 조립은 17단계, Grace 판 볼트는 SCB4-12 ×4 + M4 평와셔 ×4(와셔 품번 미확인).
+- 첫 화면과 `v82r8.html` 오른쪽 위의 '3D 프린트 ver (A안 rev 3c, 최신)' 단추로 오간다. 이전 판 rev 3b는 `v82A3b.html`에 그대로 있고 단추로 옮겨 갈 수 있다.
+- 모델: `models/v82A3c.glb` + `models/v82A3c_meta.json` (153 부품: 몸체, 뚜껑, 필름, 가스켓, 볼트·너트, PCB rev H, 팔 판 2장, 시료, 가스 피팅, Grace 판 + M4 볼트 4 + 와셔 4). 부품 묶음 켜기/끄기, 분해, 단면, 시점 버튼은 rev 3b와 같다.
+- 가정·단순화: 포트 개스킷 바깥 Ø8, 나일론 M2 품번, 피팅 치수 그림, Grace 판 방향·두께 7, M4 와셔 Ø9 × 1.0. 검출기·거울 더미는 이 모델에 없다. 출력 전 검토용 초안이다.
+
+## v8.2 A안 rev 3b, 3D 프린트 ver (2026-11-26, 이전 판) — [v82A3b.html](https://donghyeonlee98.github.io/beamline-cell-3d/v82A3b.html)
 
 - 기존 CNC판 v8.2b r8(첫 화면)은 그대로 두고, 계단 뚜껑 A안을 PETG-CF로 출력하는 판(rev 3b)을 따로 올렸다. 첫 화면과 `v82r8.html` 오른쪽 위의 '3D 프린트 ver' 단추로 오간다.
 - 한 줄: 윗영역 높이 4.0 mm (필름 2.8), 거울이 처음 닿는 거리 22.0 mm, 검출기 70°까지 열림. 검토용 초안이며 출력·발주 전이다.
